@@ -120,7 +120,7 @@ Suppose you want to know how a discussion’s vocabulary changes as posts arrive
 
 Imagine comment A asks “Where can we plant beans?”, B replies to A with “Try the sunny fence.”, and C also replies to A with “Are pots deep enough?” In posting order, the first two lag-one pairs are A–B and B–C. If your question concerns replies to a parent, the pairs are A–B and A–C. Retain the parent IDs and plan a reply-pair analysis with your researcher. The course’s lag curve measures distance in the chosen list. In a multi-author thread, odd and even lags have no fixed speaker meaning.
 
-Save the ordered bodies as class_work/thread_01.txt. Compare the first and last lines and the count against your audit. For Steps 6–9, use the matrix from that exact list, class_work/thread_01.csv, and enter thread_01 as the trial name. The three comments above illustrate ordering; the course requires at least seven responses from one trial. Joining unrelated threads introduces artificial neighbors at every join.
+Save the ordered bodies as class_work/thread_01.txt. Compare the first and last lines and the count against your audit. For Steps 6–8, use the matrix from that exact list, class_work/thread_01.csv, and enter thread_01 as the trial name. The three comments above illustrate ordering; the course requires at least seven responses from one trial. Joining unrelated threads introduces artificial neighbors at every join.
 
 For a recurring export format, put column selection, sorting and cleanup in a separate preparation script such as class_work/prepare_comments.py. The single-trial course route takes the prepared TXT and CSV directly. If you want to integrate an entire condition into the research repository, inspect run_analysis.m for session selection and run_condition.m for transcript loading and speaker interleaving. Discuss changes to the lag or clustering functions when your scientific comparison changes.
 
@@ -150,13 +150,13 @@ with open('class_work/' + name + '.txt',
 
 Checkpoint: I generated the CSV from my ordered TXT and found both files under class_work.
 
-## 7. Inspect your trial
+## 7. Does this matrix match my scene?
 
 MATLAB · Command Window
 
-Use the same trial name you entered in Step 6, such as scene_01. Run the block in MATLAB. Continue when all three checks pass and the heatmap appears. Keep this MATLAB session open for Steps 8 and 9.
+Enter the trial name from Step 6. Run the checks and inspect the heatmap before continuing in this MATLAB session.
 
-Count the prepared lines against your source audit. If a scene has 12 speech turns, its matrix should have 12 rows and 12 columns. A cell in row 2, column 5 compares turns 2 and 5. Check that the CSV came from this exact ordered TXT in Step 6. Matching dimensions alone cannot establish that.
+For 12 speech turns, expect a 12 × 12 matrix. Check the TXT against the source order and confirm that Step 6 used that exact file.
 
 ~~~matlab
 trial = "scene_01";
@@ -176,15 +176,13 @@ xlabel('Response')
 ylabel('Response')
 ~~~
 
-Checkpoint: The matrix is n × n, finite, and has at least seven responses.
+Checkpoint: My matrix matches the ordered responses, passes the size and finite-value checks, and contains at least seven responses.
 
-## 8. Measure the sequence
+## 8. Measure and interpret your trial
 
 MATLAB · Command Window
 
-Run the block on the matrix you checked in Step 7. It saves the similarity-by-lag and cluster-rate plots for this trial.
-
-On the lag plot, lag 1 averages similarity between consecutive turns. Lag 2 skips one turn. Read the speaker labels in your audit to see who spoke. On the cluster plot, each point gives the weighted cluster rate at one filter size, measured in turns. A peak identifies a scale to inspect in the scene. For threaded comments, lag follows posting order if that is how you prepared the list. Compare trials only across lags and filter sizes they share.
+Run this block on the matrix you verified in Step 7. It computes both curves, exports their figures and values, and reopens the saved result to print the response count.
 
 ~~~matlab
 lags = 1:min(30, n-1);
@@ -206,19 +204,7 @@ xlabel('Filter size in responses')
 ylabel('Weighted cluster rate')
 exportgraphics(gcf, ...
     base + "_clusters.png")
-~~~
 
-Checkpoint: I can explain what lag 1 compares in my trial and what the cluster plot measures.
-
-## 9. Save and hand off
-
-MATLAB · Command Window
-
-Run the block in the same MATLAB session to save the analysis variables and export the numbers behind both plots.
-
-In class_work, open both PNGs and their corresponding plot-value CSVs. For scene_01 the prefixes are scene_01_diffusion and scene_01_clusters. Reopen the results MAT file and check that the response count matches your audit. In your work log, record the source scene or thread, what one line represents, the ordering rule, the input pair and one observation from a curve. For a fresh trial, prepare its list in Step 5 and generate its matrix in Step 6. For a previously prepared pair, resume at Step 7.
-
-~~~matlab
 save(base + "_results.mat", ...
     'words', 'S', 'lags', 'similarity', ...
     'scales', 'rate', 'peakWeights', ...
@@ -233,7 +219,11 @@ R = load(base + "_results.mat", 'words');
 disp(numel(R.words))
 ~~~
 
-Checkpoint: I reopened my results, checked both plots and their values, and recorded one observation.
+On the lag plot, lag 1 averages similarity between consecutive turns. Lag 2 skips one turn. Read the speaker labels in your audit to see who spoke. On the cluster plot, each point gives the weighted cluster rate at one filter size, measured in turns. A peak identifies a scale to inspect in the scene. For threaded comments, lag follows posting order if that is how you prepared the list. Compare trials only across lags and filter sizes they share.
+
+In class_work, open the saved lag plot (for example, scene_01_diffusion.png) and its plot-value CSV. In your work log, identify one contributing pair by turn number and explain what the lag-one point averages across the scene. Keep the input pair, source audit, MAT file, plots and plot values together.
+
+Checkpoint: I opened my saved lag plot, identified one pair of consecutive responses, and explained what the lag-one point averages across my trial.
 
 ## Troubleshooting
 
