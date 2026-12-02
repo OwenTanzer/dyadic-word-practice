@@ -71,13 +71,11 @@ ylabel('Mean similarity')
 
 Checkpoint: The saved human similarity curve is visible.
 
-## 5. Follow the code
+## 5. Worked example: one human session
 
-MATLAB · Editor
+MATLAB · Editor and Command Window
 
-Open each file with the commands below. Find the highlighted terms in the callout. Leave the files unchanged, then return to the Command Window.
-
-Locate humans_ in run_analysis.m, matrix_file in run_condition.m, the scale and seed settings in detect_clusters.m, and the diagonal means in lag_similarity.m.
+Use the bundled humans_1168_paper session to see how the analysis works before preparing your own trial. First open the four files below in the MATLAB Editor and trace how a session becomes a curve.
 
 ~~~matlab
 edit run_analysis.m
@@ -86,13 +84,9 @@ edit detect_clusters.m
 edit lag_similarity.m
 ~~~
 
-Checkpoint: I found the condition, matrix loading, cluster settings, and diagonal means.
+Locate humans_ in run_analysis.m, matrix_file in run_condition.m, the scale and seed settings in detect_clusters.m, and the diagonal means in lag_similarity.m.
 
-## 6. Run one human session
-
-MATLAB · Command Window
-
-Run the first block and wait for the >> prompt. Then plot and save the results.
+Return to the Command Window and run the block below. The session name selects the input, and run_condition loads its matrix. Check the response count, then open the saved cluster plot in class_work.
 
 ~~~matlab
 [one, summary] = run_condition(pwd, ...
@@ -112,7 +106,7 @@ exportgraphics(gcf, ...
 
 Checkpoint: The count is 1168 and human_clusters.png opens from class_work.
 
-## 7. Prepare your list
+## 6. Prepare your list
 
 MATLAB · Editor
 
@@ -126,7 +120,7 @@ Take one scene from a movie script. Ask how the topic changes from one speech tu
 
 Try this invented scene. Mara asks “Where is the key?” Eli answers “In the blue tin.” Jo says “I used that tin for buttons.” Save just those three speeches, in that order, one per line in class_work/scene_01.txt. The first lag-one comparison pairs Mara’s question with Eli’s answer. The first lag-two comparison pairs Mara’s question with Jo’s remark. Lag two means two turns apart, even when a third character speaks.
 
-For a full run, continue with a scene containing at least seven speech turns. Compare the lines against the script, pair scene_01.txt with its exact scene_01.csv matrix in class_work, and enter scene_01 in Step 9. Begin a fresh file at the next scene boundary. If your question concerns cuts between scenes, decide how to represent those transitions explicitly.
+For a full run, continue with a scene containing at least seven speech turns. Compare the lines against the script, pair scene_01.txt with its exact scene_01.csv matrix in class_work, and enter scene_01 in Step 8. Begin a fresh file at the next scene boundary. If your question concerns cuts between scenes, decide how to represent those transitions explicitly.
 
 Start with the comparison you want to make. For a chat, one speaker turn can be a response and one conversation a trial. For prose, one sentence can be a response and one document a trial. For category recall, keep each participant and category together. Write down the unit, boundary and ordering rule before preparing the text. Each line will receive one embedding, whether it contains one word or a whole comment.
 
@@ -134,17 +128,17 @@ Suppose you want to know how a discussion’s vocabulary changes as posts arrive
 
 Imagine comment A asks “Where can we plant beans?”, B replies to A with “Try the sunny fence.”, and C also replies to A with “Are pots deep enough?” In posting order, the first two lag-one pairs are A–B and B–C. If your question concerns replies to a parent, the pairs are A–B and A–C. Retain the parent IDs and plan a reply-pair analysis with your researcher. The course’s lag curve measures distance in the chosen list. In a multi-author thread, odd and even lags have no fixed speaker meaning.
 
-Save the ordered bodies as class_work/thread_01.txt. Compare the first and last lines and the count against your audit. For Steps 8–11, use the matrix from that exact list, class_work/thread_01.csv, and enter thread_01 as the trial name. The three comments above illustrate ordering; the course requires at least seven responses from one trial. Joining unrelated threads introduces artificial neighbors at every join.
+Save the ordered bodies as class_work/thread_01.txt. Compare the first and last lines and the count against your audit. For Steps 7–10, use the matrix from that exact list, class_work/thread_01.csv, and enter thread_01 as the trial name. The three comments above illustrate ordering; the course requires at least seven responses from one trial. Joining unrelated threads introduces artificial neighbors at every join.
 
 For a recurring export format, put column selection, sorting and cleanup in a separate preparation script such as class_work/prepare_comments.py. The single-trial course route takes the prepared TXT and CSV directly. If you want to integrate an entire condition into the research repository, inspect run_analysis.m for session selection and run_condition.m for transcript loading and speaker interleaving. Discuss changes to the lag or clustering functions when your scientific comparison changes.
 
 Checkpoint: My UTF-8 list has one response per line, with original order and repeats.
 
-## 8. Generate your similarity matrix
+## 7. Generate your similarity matrix
 
 Terminal · repository folder
 
-Generate a similarity matrix from the ordered TXT you prepared in Step 7. For the movie example, enter scene_01. The script reads class_work/scene_01.txt and writes class_work/scene_01.csv.
+Generate a similarity matrix from the ordered TXT you prepared in Step 6. For the movie example, enter scene_01. The script reads class_work/scene_01.txt and writes class_work/scene_01.csv.
 
 Use your own OpenAI API key or ask Chris for a key. Enter it at the hidden terminal prompt. The script sends each response to OpenAI and usage is billed to the account supplying the key. Keep the key out of your code, chat and work log. With Python 3.9+ in the repository folder, run python -m pip install openai numpy, save this as embed_recall.py, then run python embed_recall.py (python3 on Mac). Preserve existing matrices before regeneration and discard partial output after failure.
 
@@ -164,7 +158,7 @@ with open('class_work/' + name + '.txt',
 
 Checkpoint: I generated the CSV from my ordered TXT and found both files under class_work.
 
-## 9. Inspect your trial
+## 8. Inspect your trial
 
 MATLAB · Command Window
 
@@ -192,7 +186,7 @@ ylabel('Response')
 
 Checkpoint: The matrix is n × n, finite, and has at least seven responses.
 
-## 10. Measure the sequence
+## 9. Measure the sequence
 
 MATLAB · Command Window
 
@@ -222,13 +216,13 @@ ylabel('Weighted cluster rate')
 
 Checkpoint: Both curves were produced without an error.
 
-## 11. Save and hand off
+## 10. Save and hand off
 
 MATLAB · Command Window
 
 Save this trial’s variables, figures, and plot values. Open class_work and check the files before marking complete.
 
-Keep the input pair, results, plots, exported values, original trial identity, conversion notes and matrix provenance together. For another trial, repeat steps 9–11.
+Keep the input pair, results, plots, exported values, original trial identity, conversion notes and matrix provenance together. For another trial, repeat steps 8–10.
 
 ~~~matlab
 save(base + "_results.mat", ...
