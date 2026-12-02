@@ -140,13 +140,13 @@ For a recurring export format, put column selection, sorting and cleanup in a se
 
 Checkpoint: My UTF-8 list has one response per line, with original order and repeats.
 
-## 8. Match the matrix
+## 8. Generate your similarity matrix
 
-Your project · class_work
+Terminal · repository folder
 
-Obtain a matching CSV from Owen and put it beside the TXT. Both names must match before the extension. The matrix must use this exact list in this exact order.
+Generate a similarity matrix from the ordered TXT you prepared in Step 7. For the movie example, enter scene_01. The script reads class_work/scene_01.txt and writes class_work/scene_01.csv.
 
-Prefer an existing matrix with verified sequence provenance. Optional embedding sends responses to OpenAI and incurs charges. Obtain Owen’s approval first. Use a private terminal prompt for the key. With Python 3.9+ in the repository folder, install openai and numpy, save this as embed_recall.py, then run python embed_recall.py (python3 on Mac). Preserve existing matrices before regeneration and discard partial output after failure.
+Use your own OpenAI API key or ask Chris for a key. Enter it at the hidden terminal prompt. The script sends each response to OpenAI and usage is billed to the account supplying the key. Keep the key out of your code, chat and work log. With Python 3.9+ in the repository folder, run python -m pip install openai numpy, save this as embed_recall.py, then run python embed_recall.py (python3 on Mac). Preserve existing matrices before regeneration and discard partial output after failure.
 
 ~~~python
 import getpass, os, subprocess, sys
@@ -162,7 +162,7 @@ with open('class_work/' + name + '.txt',
         stdin=src, stdout=dst, check=True)
 ~~~
 
-Checkpoint: My TXT and CSV names match, and I have verified their sequence provenance.
+Checkpoint: I generated the CSV from my ordered TXT and found both files under class_work.
 
 ## 9. Inspect your trial
 
