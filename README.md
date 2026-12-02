@@ -116,9 +116,21 @@ Checkpoint: The count is 1168 and human_clusters.png opens from class_work.
 
 MATLAB · Editor
 
-Choose the new-dataset route or Theo’s original ZIP. Keep each participant and category in a separate file.
+Choose the new-dataset route or Theo’s original ZIP. Choose what counts as one response and where each trial ends.
 
 For a new dataset, place one UTF-8 text file per trial under class_work. Keep repeats and order. Remove headers and blank lines. For continuous prose, establish the response unit and trial boundaries with the researcher before converting. Keep a source-row audit. For Theo’s original ZIP, download [prepare_theo.m](https://tanzer.systems/ra-course/prepare_theo.m), place it beside the repository README, and run prepare_theo in MATLAB. Expected counts: theo_p1_food = 995, theo_p1_fruitveg = 234, theo_p2_food = 505, theo_p2_fruitveg = 204, theo_p3_food = 814, theo_p3_fruitveg = 191. Total: 2,943. [Theo folder](https://github.com/OwenTanzer/dyadic-word-generation/tree/main/outside_data/liam/theo_category_recall).
+
+### Preparing comments, chat or prose
+
+Start with the comparison you want to make. For a chat, one speaker turn can be a response and one conversation a trial. For prose, one sentence can be a response and one document a trial. For category recall, keep each participant and category together. Write down the unit, boundary and ordering rule before preparing the text. Each line will receive one embedding, whether it contains one word or a whole comment.
+
+Suppose you want to know how a discussion’s vocabulary changes as posts arrive. Use one comment per line and one thread per file. In a copy of the export, filter to one thread ID, sort by creation time, and use the original posting order to resolve ties when available. Record any unresolved ties. Keep comment ID, parent ID, author code and timestamp in a separate row audit. Copy only the comment body into the trial file. Flatten internal line breaks to spaces, preserve repeated posts, and record how you handled quotations, deleted posts and empty bodies.
+
+Imagine comment A asks “Where can we plant beans?”, B replies to A with “Try the sunny fence.”, and C also replies to A with “Are pots deep enough?” In posting order, the first two lag-one pairs are A–B and B–C. If your question concerns replies to a parent, the pairs are A–B and A–C. Retain the parent IDs and plan a reply-pair analysis with your researcher. The course’s lag curve measures distance in the chosen list. In a multi-author thread, odd and even lags have no fixed speaker meaning.
+
+Save the ordered bodies as class_work/thread_01.txt. Compare the first and last lines and the count against your audit. For Steps 8–11, use the matrix from that exact list, class_work/thread_01.csv, and enter thread_01 as the trial name. The three comments above illustrate ordering; the course requires at least seven responses from one trial. Joining unrelated threads introduces artificial neighbors at every join.
+
+For a recurring export format, put column selection, sorting and cleanup in a separate preparation script such as class_work/prepare_comments.py. The single-trial course route takes the prepared TXT and CSV directly. If you want to integrate an entire condition into the research repository, inspect run_analysis.m for session selection and run_condition.m for transcript loading and speaker interleaving. Discuss changes to the lag or clustering functions when your scientific comparison changes.
 
 Checkpoint: My UTF-8 list has one response per line, with original order and repeats.
 
