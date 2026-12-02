@@ -120,7 +120,13 @@ Choose the new-dataset route or Theo’s original ZIP. Choose what counts as one
 
 For a new dataset, place one UTF-8 text file per trial under class_work. Keep repeats and order. Remove headers and blank lines. For continuous prose, establish the response unit and trial boundaries with the researcher before converting. Keep a source-row audit. For Theo’s original ZIP, download [prepare_theo.m](https://tanzer.systems/ra-course/prepare_theo.m), place it beside the repository README, and run prepare_theo in MATLAB. Expected counts: theo_p1_food = 995, theo_p1_fruitveg = 234, theo_p2_food = 505, theo_p2_fruitveg = 204, theo_p3_food = 814, theo_p3_fruitveg = 191. Total: 2,943. [Theo folder](https://github.com/OwenTanzer/dyadic-word-generation/tree/main/outside_data/liam/theo_category_recall).
 
-### Preparing comments, chat or prose
+### Start with movie dialogue
+
+Take one scene from a movie script. Ask how the topic changes from one speech turn to the next. Treat one uninterrupted speech by one character as a response and the scene as a trial. If a speech wraps across three printed lines, keep it together on one line. Keep the character, scene and turn number in a separate audit. Leave speaker labels and stage directions out of the text you embed.
+
+Try this invented scene. Mara asks “Where is the key?” Eli answers “In the blue tin.” Jo says “I used that tin for buttons.” Save just those three speeches, in that order, one per line in class_work/scene_01.txt. The first lag-one comparison pairs Mara’s question with Eli’s answer. The first lag-two comparison pairs Mara’s question with Jo’s remark. Lag two means two turns apart, even when a third character speaks.
+
+For a full run, continue with a scene containing at least seven speech turns. Compare the lines against the script, pair scene_01.txt with its exact scene_01.csv matrix in class_work, and enter scene_01 in Step 9. Begin a fresh file at the next scene boundary. If your question concerns cuts between scenes, decide how to represent those transitions explicitly.
 
 Start with the comparison you want to make. For a chat, one speaker turn can be a response and one conversation a trial. For prose, one sentence can be a response and one document a trial. For category recall, keep each participant and category together. Write down the unit, boundary and ordering rule before preparing the text. Each line will receive one embedding, whether it contains one word or a whole comment.
 
