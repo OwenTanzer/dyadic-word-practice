@@ -154,12 +154,12 @@ Checkpoint: I generated the CSV from my ordered TXT and found both files under c
 
 MATLAB · Command Window
 
-Choose the trial name without an extension. Paste the block. All three assertions must pass before you continue.
+Use the same trial name you entered in Step 6, such as scene_01. Run the block in MATLAB. Continue when all three checks pass and the heatmap appears. Keep this MATLAB session open for Steps 8 and 9.
 
-Replace recall_01 with the verified trial basename containing only letters, digits, hyphens or underscores. Run the remaining analysis blocks in the same MATLAB session.
+Count the prepared lines against your source audit. If a scene has 12 speech turns, its matrix should have 12 rows and 12 columns. A cell in row 2, column 5 compares turns 2 and 5. Check that the CSV came from this exact ordered TXT in Step 6. Matching dimensions alone cannot establish that.
 
 ~~~matlab
-trial = "recall_01";
+trial = "scene_01";
 base = "class_work/" + trial;
 S = readmatrix(base + ".csv");
 words = readlines(base + ".txt");
@@ -182,9 +182,9 @@ Checkpoint: The matrix is n × n, finite, and has at least seven responses.
 
 MATLAB · Command Window
 
-Run this block after inspecting your trial. It saves a diffusion figure and displays the cluster-rate curve.
+Run the block on the matrix you checked in Step 7. It saves the similarity-by-lag and cluster-rate plots for this trial.
 
-Compare trials only across shared lags and filter sizes. In individual recall, odd and even lags do not identify speakers.
+On the lag plot, lag 1 averages similarity between consecutive turns. Lag 2 skips one turn. Read the speaker labels in your audit to see who spoke. On the cluster plot, each point gives the weighted cluster rate at one filter size, measured in turns. A peak identifies a scale to inspect in the scene. For threaded comments, lag follows posting order if that is how you prepared the list. Compare trials only across lags and filter sizes they share.
 
 ~~~matlab
 lags = 1:min(30, n-1);
@@ -204,34 +204,36 @@ rate = sum(peakWeights,2)'.*scales/n;
 plot(scales, rate, 'o-')
 xlabel('Filter size in responses')
 ylabel('Weighted cluster rate')
+exportgraphics(gcf, ...
+    base + "_clusters.png")
 ~~~
 
-Checkpoint: Both curves were produced without an error.
+Checkpoint: I can explain what lag 1 compares in my trial and what the cluster plot measures.
 
 ## 9. Save and hand off
 
 MATLAB · Command Window
 
-Save this trial’s variables, figures, and plot values. Open class_work and check the files before marking complete.
+Run the block in the same MATLAB session to save the analysis variables and export the numbers behind both plots.
 
-Keep the input pair, results, plots, exported values, original trial identity, conversion notes and matrix provenance together. For another trial, repeat steps 7–9.
+In class_work, open both PNGs and their corresponding plot-value CSVs. For scene_01 the prefixes are scene_01_diffusion and scene_01_clusters. Reopen the results MAT file and check that the response count matches your audit. In your work log, record the source scene or thread, what one line represents, the ordering rule, the input pair and one observation from a curve. For a fresh trial, prepare its list in Step 5 and generate its matrix in Step 6. For a previously prepared pair, resume at Step 7.
 
 ~~~matlab
 save(base + "_results.mat", ...
     'words', 'S', 'lags', 'similarity', ...
     'scales', 'rate', 'peakWeights', ...
     'intervalWeights', 'audit')
-exportgraphics(gcf, ...
-    base + "_clusters.png")
 writetable(table(lags', similarity', ...
     'VariableNames', {'lag','similarity'}), ...
     base + "_diffusion.csv")
 writetable(table(scales', rate', ...
     'VariableNames', {'scale','cluster_rate'}), ...
     base + "_clusters.csv")
+R = load(base + "_results.mat", 'words');
+disp(numel(R.words))
 ~~~
 
-Checkpoint: My results MAT file, two PNG figures, and two plot-value CSVs are saved.
+Checkpoint: I reopened my results, checked both plots and their values, and recorded one observation.
 
 ## Troubleshooting
 
